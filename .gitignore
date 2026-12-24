@@ -1,0 +1,77 @@
+# Node dependencies
+node_modules/
+
+# Build and production output
+.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+build/
+dist/
+server.js
+
+# Vercel / deployment tooling
+.vercel/
+.turbo/
+
+# Test and coverage output
+coverage/
+*.lcov
+.vitest/
+/test-results/
+/playwright-report/
+
+# Logs and caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.cache/
+.parcel-cache/
+.vite/
+.eslintcache/
+*.pem
+
+# Local environment and secrets
+.env*
+!.env.example
+.env.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and workspace state
+.vscode/
+.idea/
+.freecode/
+*.swp
+*.swo
+
+# AI/agent and tooling state
+.opencode/
+/.agents/skills/
+assets/.aistudio/
+.pnpm-store/
+
+# Handoff and agent workflow documents
+SKILL.md
+START_HERE.md
+
+# Project documentation kept locally, not tracked in the repository
+/docs/
+/Planing/
+
+# One-off migration/patch notes unrelated to runtime source
+PATCHES.md
+INTEGRATION.md
+INTEGRATION (2).md
+
+# Generated or ad-hoc data snapshots not used by the application
+markets.json
+.opencode
+/.development-data/
+
+Zano_DevTools_SPEC_v1.0.md

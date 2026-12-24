@@ -1,0 +1,1 @@
+ALTER TABLE "wallet_snapshots" ADD COLUMN "errors" text[] DEFAULT '{}' NOT NULL;

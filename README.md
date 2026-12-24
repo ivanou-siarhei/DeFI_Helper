@@ -1,0 +1,10 @@
+# DeFiHelper
+Node 22, Next App Router, PostgreSQL, Drizzle. Установка npm ci, DATABASE_URL на сервере, схема в drizzle/. Для пустой локальной БД используйте `npx drizzle-kit push` с конфигурацией вашей БД. Не применяйте миграции второй раз поверх push. Запуск `npm run build` и `npm run start`. Проверки — .github/workflows/ci.yml.
+
+## Среда
+Без Google работают /calculator, /il, /lending/simulate, /lending/compare. Для входа: AUTH_URL (доверенный HTTPS origin), AUTH_SECRET, AUTH_GOOGLE_ID и AUTH_GOOGLE_SECRET. Callback /api/auth/callback/google. Перезапустить сборку после настройки. Серверные RPC: ETHEREUM_RPC_URL, ARBITRUM_RPC_URL, BASE_RPC_URL, иначе публичный endpoint viem. Убедиться в правильном chainId и лимитах. Доверенный reverse proxy должен устанавливать x-real-ip вместо клиентского значения. Лимит публичных расчётов локальный, 90 запросов в минуту на IP (общий при отсутствии заголовка).
+
+Отдельное задание `npx tsx src/worker.ts` раз в 1–2 минуты, однократный проход, advisory lock. По умолчанию ничего не отправляет. Включение снимков: SNAPSHOTS_ENABLED=1. Только после одобрения провайдера выбрать BTC_FEED=llama-coingecko-btc (DefiLlama coingecko:bitcoin, не переключается). Для бота TELEGRAM_BOT_TOKEN и TELEGRAM_BOT_NAME (без @), без webhook: getUpdates. Задать те же параметры в приложении и worker. Команда не устанавливает расписание. Без рабочего расписания автоматической синхронизации, Telegram и сигналов нет. Не запускать на публичной машине до проверки Google, сессий и Telegram на тестовых учётных записях. Не публиковать reference без согласования лицензии.
+
+## Границы
+Это не полный релиз. См. Planing/DECISIONS.md. Приватные записи выполняются через Next server actions вместо общего приватного REST API. Нет полного паритета всех фильтров и сценариев исходного Lending Dashboard, отдельных процентов по всем приватным позициям, Aerodrome, Arc, RobinHood, полного покрытия ERC20, Solana, автоматического ATH, HF/CL уведомлений, on-chain сопоставления продажи. Секреты, расписание, проверки доставки и хостинг настраиваются отдельно. Исполнение транзакций отсутствует.
